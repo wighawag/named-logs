@@ -24,6 +24,9 @@
     "type": "git",
     "url": "https://github.com/wighawag/named-logs.git"
   },
+  "engines": {
+    "node": ">=24"
+  },
   "devDependencies": {
     "@types/node": "^20.12.7",
     "@typescript-eslint/eslint-plugin": "^7.6.0",
@@ -39,11 +42,14 @@
     "typescript": "^5.4.4"
   },
   "scripts": {
+    "preinstall": "npx only-allow pnpm",
     "prepare": "set-defaults .vscode",
     "dev": "tsc -w -p tsconfig.json",
     "build:esm": "rimraf dist/esm && tsc -p tsconfig.json && terser dist/esm/index.js -c -m -o dist/esm/index.js",
     "build:cjs": "rimraf dist/cjs && tsc -p tsconfig-cjs.json && terser dist/cjs/index.js -c -m -o dist/cjs/index.js",
     "build": "run-s build:esm build:cjs",
-    "lint": "eslint src/**/*.{js,ts,tsx} --quiet --fix"
+    "lint": "eslint src/**/*.{js,ts,tsx} --quiet --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   }
 }
